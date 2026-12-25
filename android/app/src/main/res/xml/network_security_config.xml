@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  POLICY: base-config keeps cleartext PERMITTED on purpose, a deliberate and
+  code backed exception, not an oversight.
+
+  Why base-config stays true:
+  Device pairing is by origin, and those origins are plain http IP literals by
+  design (NutriTrackLanServer serves http://<addr>:3411, the desktop hub serves
+  http://<addr>:3000, Tailscale peers are 100.x addresses without TLS on either
+  side). Network Security Config can name HOSTS only: <domain> takes exact
+  hostnames or exact IP literals, never ranges, so an "RFC1918 and 100.64.0.0/10
+  only" rule is INEXPRESSIBLE here. Flipping base-config to false would not
+  narrow the policy to the trusted ranges: the platform would refuse every
+  cleartext dial BEFORE the code allow list below is consulted, and phone to
+  computer sync over LAN or Tailscale would stop working with no in app remedy.
+
+  What actually enforces the policy today (code):
+  - NutriTrackPlugin.request: the single outbound dial point for device
+    traffic. Cleartext is refused unless the host is loopback, RFC1918 or
+    Tailscale's 100.64.0.0/10, hostnames are refused over http entirely,
+    redirects are never followed, and the pairing token is attached only by
+    the page after the check.
+  - NutriTrackLanServer: the single inbound point. A peer is dropped before a
+    header is read unless its address passes the same gate, and no route
+    answers without the pairing token.
+  - WebView: the page is served over the https androidScheme and mixed content
+    stays at the platform default NEVER_ALLOW, so the WebView cannot speak
+    cleartext regardless of this file. Public destinations must use https,
+    certificate validation on.
+
+  To narrow later: add <domain-config> entries for the exact pairing hosts, or
+  put TLS on the servers, then set cleartextTrafficPermitted="false". Do not
+  re-open this "for the LAN": the LAN is allowed here exactly because the code
+  above refuses everything outside it.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

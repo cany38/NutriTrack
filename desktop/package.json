@@ -1,0 +1,70 @@
+{
+  "name": "nutritrack-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NutriTrack desktop shell for Windows",
+  "main": "electron/main.js",
+  "author": "cany38",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable --x64",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.cany38.nutritrack",
+    "productName": "NutriTrack",
+    "executableName": "NutriTrack",
+    "asar": true,
+    "compression": "maximum",
+    "npmRebuild": false,
+    "publish": null,
+    "copyright": "Copyright (c) 2026 cany38",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NutriTrack",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "NutriTrack-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "NutriTrack.${ext}"
+    }
+  }
+}

@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #060a10;
+  --bg-noise:
+    radial-gradient(circle at 12% -8%, rgba(111, 168, 220, 0.12), transparent 30%),
+    radial-gradient(circle at 92% 8%, rgba(118, 200, 147, 0.06), transparent 26%),
+    linear-gradient(180deg, rgba(125, 165, 198, 0.025), transparent 36%);
+
+  --surface: #0d141e;
+  --surface-raised: #141e2b;
+  --surface-overlay: #1c2a3a;
+  --surface-sunken: #04070b;
+
+  --border: rgba(207, 222, 237, 0.12);
+  --border-strong: rgba(207, 222, 237, 0.24);
+  --border-subtle: rgba(207, 222, 237, 0.06);
+  --border-accent: rgba(143, 179, 209, 0.42);
+
+  --text-primary: #e7edf3;
+  --text-secondary: #b7c4d1;
+  --text-tertiary: #8594a5;
+  --text-quaternary: #5b6979;
+
+  --accent: #6fa8dc;
+  --accent-hover: #8bbce8;
+  --accent-muted: rgba(111, 168, 220, 0.15);
+  --accent-glow: transparent;
+
+  --macro-protein: #e06666;
+  --macro-protein-bg: rgba(224, 102, 102, 0.12);
+  --macro-carbs: #eef2f6;
+  --macro-carbs-bg: rgba(238, 242, 246, 0.12);
+  --macro-fat: #e8c547;
+  --macro-fat-bg: rgba(232, 197, 71, 0.12);
+
+  --danger: #d39aa3;
+  --danger-bg: rgba(211, 154, 163, 0.12);
+  --success: #76c893;
+  --success-bg: rgba(118, 200, 147, 0.12);
+  --warning: #e0b566;
+  --warning-bg: rgba(224, 181, 102, 0.12);
+
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.48);
+  --shadow-glow: none;
+
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*
+   * System bar insets. The Android build is edge to edge: Capacitor passes the
+   * real insets through env() on current WebViews and also injects them as
+   * --safe-area-inset-* variables, which older WebViews need.
+   */
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --bottom-nav-height: 4.25rem;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Trebuchet MS", "Avenir Next", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-subtle: var(--border-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-quaternary: var(--text-quaternary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-muted: var(--accent-muted);
+  --color-protein: var(--macro-protein);
+  --color-carbs: var(--macro-carbs);
+  --color-fat: var(--macro-fat);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+}
+
+::selection {
+  background: rgba(143, 179, 209, 0.28);
+  color: #e7edf3;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: var(--bg-noise);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-overlay); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* Laser scan for food analysis */
+@keyframes laserSweep {
+  0% { top: 0%; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.scanner-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0.7;
+  box-shadow: none;
+  animation: laserSweep 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Sheets rise from the bottom edge; the scrim fades in under them. */
+@keyframes sheetUp {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes scrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.sheet-panel { animation: sheetUp 0.28s var(--ease-standard) both; }
+.sheet-scrim { animation: scrimIn 0.2s ease-out both; }
+
+/* Fade up entry */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.45s var(--ease-standard) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scanner-line { animation: none; top: 50%; opacity: 0.7; }
+}
