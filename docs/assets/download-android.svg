@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="44" viewBox="0 0 256 44" role="img" aria-label="Download for Android">
+  <rect x="0.75" y="0.75" width="254.5" height="42.5" rx="8" fill="#76c893" stroke="#96d9ae" stroke-width="1.5"/>
+  <g fill="#07130c">
+    <path d="M31.6 17.6l1.7-2.9a.6.6 0 0 0-.2-.8.6.6 0 0 0-.8.2l-1.8 3a10.4 10.4 0 0 0-8.6 0l-1.8-3a.6.6 0 0 0-.8-.2.6.6 0 0 0-.2.8l1.7 2.9A9.3 9.3 0 0 0 16.5 25.5h19.4a9.3 9.3 0 0 0-4.3-7.9zm-9.4 4.7a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm8 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/>
+    <rect x="16.5" y="27" width="19.4" height="3.2" rx="1.6"/>
+  </g>
+  <text x="146" y="26.5" text-anchor="middle" fill="#07130c" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Download for Android</text>
+</svg>

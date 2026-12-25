@@ -5,7 +5,7 @@
   "description": "NutriTrack desktop shell for Windows",
   "main": "electron/main.js",
   "author": "cany38",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis portable --x64",

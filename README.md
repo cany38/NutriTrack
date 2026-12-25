@@ -4,10 +4,12 @@ NutriTrack is a local calorie and macro tracker with optional Gemini food analys
 
 ## Download
 
-- [Windows installer (NutriTrack-Setup.exe)](https://github.com/cany38/NutriTrack/releases/latest/download/NutriTrack-Setup.exe)
-- [Windows portable (NutriTrack.exe)](https://github.com/cany38/NutriTrack/releases/latest/download/NutriTrack.exe)
+<p>
+  <a href="https://github.com/cany38/NutriTrack/releases/latest/download/NutriTrack-Setup.exe"><img src="docs/assets/download-windows.svg" alt="Download for Windows" height="44" /></a>
+  <a href="https://github.com/cany38/NutriTrack/releases/latest/download/NutriTrack-Android.apk"><img src="docs/assets/download-android.svg" alt="Download for Android" height="44" /></a>
+</p>
 
-The installer sets up NutriTrack for the current user and needs no admin rights. The portable build unpacks itself into a temp folder on every launch, so it opens slower than the installed app.
+If you want a single file without an installer on Windows, grab [NutriTrack.exe (portable)](https://github.com/cany38/NutriTrack/releases/latest/download/NutriTrack.exe). The installer sets up NutriTrack for the current user without admin rights, while the portable file unpacks into a temp folder on every launch and opens slower. On Android, open the downloaded APK and allow installs from that source when prompted.
 
 ## Screenshots
 
@@ -93,4 +95,4 @@ The code and documentation were written with help from AI coding tools.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT + NO CLAUDE License (`MITNC-1.0`). Free to use, copy, modify and distribute for everyone except Anthropic, PBC and Claude related systems. See [LICENSE](LICENSE).
